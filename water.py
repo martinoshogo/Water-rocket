@@ -17,7 +17,7 @@ def B(H):
     return np.maximum((A_out*H)/At + L_noz,1e-8) 
 
 def Vw(H):
-    return At*H
+    return At*H 
 
 C = (1/2)*((A_out/At)**2-1)
 
@@ -70,7 +70,7 @@ def RHS(t,vec):
 
 def event_water_empty(t, vec):
     y, H, v, u = vec
-    return H - 0.015 # stop quand H atteint le diametre de la buse
+    return H - 0.009 # stop quand H atteint le diametre de la buse
 
 event_water_empty.terminal = True
 event_water_empty.direction = -1   # seulement si H diminue
@@ -112,7 +112,7 @@ CdW_t = CdW_eff(H)
 Fthr = (CdW_t**2) * rho_w * A_out * u**2
 Fint = rho_w * A_out * ( H * (CdW_t * du_num) + (A_out/At) * (CdW_t**2) * u**2 )
 
-Fnet = Fthr - Fint
+Fnet = Fthr - Fint - (m_w(t)+mb) * g
 
 # export for main
 t_water = t
@@ -127,7 +127,7 @@ v2 = v[-1]  # vitesse de la fusée à la fin de la phase eau
 y2 = y[-1]  # position de la fusée à la fin de la phase eau
 V2 = Vb - At*H[-1] # volume d'air à la fin de la phase eau
 P2 = P1*(V1/V2)**gamma  # pression de l'air à la fin de la phase eau
-T2 = P2*Vb/(m_a0*R_M) # température de l'air à la fin de la phase eau
+T2 = P2*V2/(m_a0*R_M) # température de l'air à la fin de la phase eau
 rho2 = P2/(R_M*T2) # masse volumique de l'air à la fin de la phase eau
 I_water = np.trapz(Fnet, t)
 ###############################################

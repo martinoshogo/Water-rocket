@@ -9,18 +9,18 @@ gamma = 1.4 # coefficient adiabatique de l'air
 #######################################
 
 ########-Constantes Fusée-########
-mb = 0.32 # masse de la fusée vide
+mb = 0.482 # masse de la fusée vide
 Vb = 0.00155 # volume du réservoir
 Surface = 0.00684  # aire de référence fusée
 Cd = 0.185 # coefficient de trainée
 A_out = np.pi * (0.009/2)**2  # aire sortie buse
 At = np.pi * (0.086/2)**2    # aire interne reservoir
-CdW = 1.0 # coefficient de décharge de la buse
+CdW = 0.93 # coefficient de décharge de la buse
 L_noz = 0.021 # longueur de la buse
 ###################################
 
 ########-Conditions Initiales-########
-Pg = 3.0 # pression relative initiale 
+Pg = 5.0 # pression relative initiale 
 P0 = Pg * Pa + Pa# pression initiale dans le réservoir
 V_w0 = 0.000400 # volume initial d'eau dans le réservoir
 m_w0 = V_w0 * rho_w # masse initiale d'eau dans le réservoir
